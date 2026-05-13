@@ -606,7 +606,7 @@
                 на безопасность
             </h1>
             <p>
-                Мгновенный анализ URL на фишинг, вредоносное ПО, переадресации и подлинность
+                Анализ URL на фишинг, вредоносное ПО и переадресации
             </p>
         </div>
 
@@ -894,10 +894,10 @@
                             ${riskScore > 50 ? '🚨 НЕМЕДЛЕННЫЕ ДЕЙСТВИЯ' : 'Рекомендации'}
                         </div>
                         <ul>
-                            ${riskScore >= 70 ? '<li><i class="fas fa-ban" style="color: #ef4444;"></i> <strong>НЕ ПЕРЕХОДИТЕ ПО ССЫЛКЕ!</strong> Это 100% мошеннический сайт</li>' : ''}
+                            ${riskScore >= 70 ? '<li><i class="fas fa-ban" style="color: #ef4444;"></i> <strong>НЕ ПЕРЕХОДИТЕ ПО ССЫЛКЕ!</strong> Это небезопасный сайт</li>' : ''}
                             ${riskScore >= 45 && riskScore < 70 ? '<li><i class="fas fa-exclamation-triangle" style="color: #f59e0b;"></i> <strong>ВЫСОКАЯ ВЕРОЯТНОСТЬ ФИШИНГА!</strong> Не вводите личные данные</li>' : ''}
                             ${riskScore >= 21 && riskScore < 45 ? '<li><i class="fas fa-eye" style="color: #f59e0b;"></i> <strong>СРЕДНИЙ УРОВЕНЬ УГРОЗЫ.</strong> Сайт вызывает подозрения. Проверьте URL вручную перед переходом</li>' : ''}
-                            ${riskScore < 21 ? '<li><i class="fas fa-check-circle" style="color: #10b981;"></i> Ссылка выглядит безопасной, но всегда проверяйте URL перед вводом данных</li>' : ''}
+                            ${riskScore < 21 ? '<li><i class="fas fa-check-circle" style="color: #10b981;"></i> Ссылка выглядит безопасной</li>' : ''}
                             ${result.has_redirect ? '<li><i class="fas fa-random"></i> <strong>Обнаружены переадресации!</strong> Конечный сайт: ' + (result.final_url ? escapeHtml(result.final_url).substring(0, 80) + (result.final_url.length > 80 ? '...' : '') : 'неизвестен') + '</li>' : ''}
                             ${result.safe_alternative ? '<li><i class="fas fa-arrow-right"></i> Используйте официальную ссылку, указанную выше</li>' : ''}
                             ${!result.ssl_valid ? '<li><i class="fas fa-lock"></i> Отсутствует HTTPS защита — данные передаются в открытом виде</li>' : ''}
